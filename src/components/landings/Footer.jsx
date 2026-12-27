@@ -10,8 +10,8 @@ export default function Footer() {
           </div>
           <div className="footer-col">
             <h4>Explore</h4>
-            <a href="#about">About</a>
-            <a href="#worlds">Our services</a>
+            <a href="/about">About</a>
+            <a href="/services">Our services</a>
             <a href="#featured">Experience archive</a>
             <a href="#contact">Contact</a>
           </div>
