@@ -1,0 +1,38 @@
+export default function Footer() {
+  return (
+    <footer>
+      <div className="container">
+        <div className="footer-grid">
+          <div className="footer-brand">
+            <h3>THE WEDDING TREE</h3>
+            <span className="mono">EVENTS / EXPERIENCES / PRODUCTIONS</span>
+            <p>An independent experiential production company based in Pune, working across four creative worlds.</p>
+          </div>
+          <div className="footer-col">
+            <h4>Explore</h4>
+            <a href="#about">About</a>
+            <a href="#worlds">Our services</a>
+            <a href="#featured">Experience archive</a>
+            <a href="#contact">Contact</a>
+          </div>
+          <div className="footer-col">
+            <h4>Our worlds</h4>
+            <a href="#worlds">Nightlife</a>
+            <a href="#worlds">Healthcare</a>
+            <a href="#worlds">Corporate</a>
+            <a href="#worlds">Weddings</a>
+          </div>
+          <div className="footer-col">
+            <h4>Connect</h4>
+            <p>Pune, Maharashtra, India</p>
+            <a href="mailto:hello@theweddingtree.in">Email us ↗</a>
+          </div>
+        </div>
+        <div className="footer-bottom mono">
+          <span>© {new Date().getFullYear()} THE WEDDING TREE</span>
+          <span>DESIGNED AROUND EXPERIENCES.</span>
+        </div>
+      </div>
+    </footer>
+  );
+}
