@@ -1,3 +1,6 @@
+import PortalHero from '../landings/PortalHero';
+import Marquee from '../landings/Marquee';
+
 const values = [
   ['Purpose first', 'Every decision starts with why the event exists and who it is for.'],
   ['Original thinking', 'Each assignment gets its own concept, not a repeated template.'],
@@ -29,13 +32,10 @@ function Cards({ items }) {
 export default function AboutContent() {
   return (
     <>
-      <header className="ab-section ab-hero">
-        <div className="container reveal">
-          <div className="eyebrow mono">ABOUT THE WEDDING TREE</div>
-          <h1>The people behind<br />the <span>experience.</span></h1>
-          <p>A Pune-based event management and experiential production company working across entertainment, healthcare, corporate and celebrations.</p>
-        </div>
-      </header>
+<PortalHero label="ABOUT THE WEDDING TREE" lines="The people behind the" accent="experience."
+  text="A Pune-based event management and experiential production company."
+  images={['/images/wedding.jpg', '/images/health.jpg', '/images/nightlife.jpg']} />
+<Marquee />
 
       <section className="ab-section ab-dark">
         <div className="container ab-split reveal">
