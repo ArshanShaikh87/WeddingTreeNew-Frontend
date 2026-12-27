@@ -26,3 +26,14 @@
   .ct { grid-template-columns: 1fr; gap: 60px; }
   .ct-side { position: static; }
 }
+
+.dp { position: relative; display: inline-block; }
+.dp-field { background: none; border: 0; border-bottom: 2px dashed var(--bronze); color: var(--gold); font: inherit; line-height: 1.4; min-width: 7em; cursor: pointer; }
+.dp-pop { position: absolute; top: 110%; left: 50%; transform: translateX(-50%); z-index: 30; display: block; width: 300px; padding: 18px; background: var(--deep); border: 1px solid var(--gold); box-shadow: 0 25px 50px rgba(0,0,0,.6); font: 13px/1.4 var(--body); color: var(--white); text-align: center; }
+.dp-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; font: 600 15px var(--heading); }
+.dp-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.dp-grid small { color: var(--muted); font: 9px var(--mono); padding: 4px 0; }
+.dp-pop button { background: none; border: 0; color: inherit; height: 34px; min-width: 34px; cursor: pointer; }
+.dp-pop button:hover:not(:disabled), .dp-pop button.on { background: var(--gold); color: var(--deep); }
+.dp-pop button:disabled { opacity: .25; cursor: default; }
+@media (max-width: 650px) { .dp-pop { position: fixed; top: 50%; transform: translate(-50%, -50%); } }
