@@ -1,0 +1,28 @@
+.ct { width: var(--page); max-width: 1450px; margin: auto; padding: 80px 0 100px; display: grid; grid-template-columns: 1.3fr .7fr; gap: 7%; }
+.ct h1 { font: 600 clamp(42px, 6vw, 84px)/1.05 var(--heading); letter-spacing: -.07em; margin: 28px 0 38px; }
+.ct h1 span { color: var(--gold); }
+.ct-moods { display: flex; flex-wrap: wrap; gap: 10px; }
+.ct-moods button { background: none; border: 1px solid var(--line); border-radius: 30px; color: var(--muted); padding: 10px 17px; font-size: 12px; cursor: pointer; transition: .3s; }
+.ct-moods button[aria-pressed="true"] { background: var(--gold); color: var(--deep); transform: rotate(-3deg); }
+.ct-line { font: 500 clamp(21px, 2.4vw, 32px)/2.3 var(--heading); margin: 40px 0 25px; }
+.ct-line b { color: var(--gold); }
+.ct-line input { background: none; border: 0; border-bottom: 2px dashed var(--bronze); color: var(--gold); font: inherit; line-height: 1.4; width: 9em; max-width: 100%; text-align: center; color-scheme: dark; outline: none; }
+.ct-line input:focus { border-bottom: 2px solid var(--gold); }
+.ct textarea { width: 100%; min-height: 110px; background: var(--deep); border: 1px solid var(--line); color: var(--white); padding: 18px; font: 14px var(--body); }
+.ct-send { margin-top: 20px; background: var(--gold); color: var(--deep); border: 0; padding: 18px 30px; font: 600 11px var(--body); cursor: pointer; }
+.ct-side { position: sticky; top: 30px; align-self: start; text-align: center; }
+.ct-ticket { background: var(--gold); color: var(--deep); text-align: left; transform: rotate(3deg); transition: transform .4s; margin-bottom: 40px; box-shadow: 0 30px 60px rgba(0,0,0,.45); }
+.ct-ticket:hover { transform: rotate(0); }
+.ct-top { padding: 30px; }
+.ct-top h2 { font: 700 clamp(34px, 3.6vw, 54px)/1 var(--heading); letter-spacing: -.06em; text-transform: uppercase; margin: 40px 0 16px; overflow-wrap: anywhere; }
+.ct-info { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 20px 30px; border-block: 1px solid var(--deep); font: 600 12px var(--body); overflow-wrap: anywhere; }
+.ct-info small { display: block; font: 8px var(--mono); margin-bottom: 7px; }
+.ct-stub { position: relative; padding: 28px 30px; border-top: 3px dashed var(--deep); margin-top: 26px; }
+.ct-stub::before, .ct-stub::after { content: ""; position: absolute; top: -17px; width: 30px; height: 30px; border-radius: 50%; background: var(--bg); }
+.ct-stub::before { left: -15px; }
+.ct-stub::after { right: -15px; }
+.ct-bars { height: 45px; margin-bottom: 10px; background: repeating-linear-gradient(90deg, var(--deep) 0 2px, transparent 2px 5px, var(--deep) 5px 9px, transparent 9px 11px); }
+@media (max-width: 850px) {
+  .ct { grid-template-columns: 1fr; gap: 60px; }
+  .ct-side { position: static; }
+}

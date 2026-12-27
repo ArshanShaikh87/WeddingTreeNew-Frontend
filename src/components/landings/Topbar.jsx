@@ -14,8 +14,8 @@ export default function Topbar() {
 <div className={`top-nav${open ? ' open' : ''}`}>
   <Link to="/about" onClick={close}>About</Link>
   <Link to="/services" onClick={close}>Services</Link>
-  <Link to="/#featured" onClick={close}>Portfolio</Link>
-  <Link to="#contact" onClick={close}>Contact</Link>
+  <Link to="/portfolio" onClick={close}>Portfolio</Link>
+  <Link to="/contact" onClick={close}>Contact</Link>
   <Link to="#contact" className="top-contact" onClick={close}>START A PROJECT ↗</Link>
 </div>
         <button className="menu-btn" aria-label="Toggle navigation" aria-expanded={open} onClick={() => setOpen(!open)}>
