@@ -1,13 +1,14 @@
 @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
 
 :root {
-  --bg: #242321; --deep: #191918; --surface: #302e29; --gold: #D4AF37;
+  --bg: #242321; --deep: #191918; --surface: #302e29; --gold: #EFBF04;
   --bronze: #8C7B6B; --white: #ededed; --muted: #aaa49a;
   --line: rgba(212,175,55,.23);
   --heading: 'Space Grotesk', sans-serif;
   --body: 'Inter', sans-serif;
   --mono: 'JetBrains Mono', monospace;
   --page: 90%;
+  /* --gold: #D4AF37 */
 }
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html { scroll-behavior: smooth; }
