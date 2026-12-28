@@ -271,3 +271,21 @@ footer { background: #161615; padding: 70px 0 25px; }
   .sw.flip .sw-img { order: 0; }
   .td-strip div:nth-child(2) { transform: none; }
 }
+
+/* NAVBAR */
+.topbar { height: 90px; }
+.logo { font-size: 22px; }
+.logo small { font-size: 9px; }
+.top-nav a { font-size: 14px; font-weight: 500; }
+.top-nav a.active { color: var(--gold); }
+.top-nav a.top-contact { font-size: 12px; }
+
+/* tablet aur mobile par menu button */
+@media (max-width: 950px) {
+  .topbar { height: 76px; }
+  .logo { font-size: 18px; }
+  .logo small { font-size: 8px; }
+  .menu-btn { display: block; }
+  .top-nav { display: none; position: absolute; top: 75px; left: 0; width: 100%; background: var(--deep); padding: 25px 6%; flex-direction: column; align-items: flex-start; gap: 24px; }
+  .top-nav.open { display: flex; }
+}
