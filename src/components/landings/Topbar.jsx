@@ -17,8 +17,11 @@ export default function Topbar() {
     <nav className="topbar">
       <div className="topbar-inner">
         <Link to="/" className="logo" onClick={close}>
-          THE WEDDING TREE
-          <small>EVENTS / EXPERIENCES / PRODUCTIONS</small>
+          <img src="/logo.png" alt="The Wedding Tree" className="logo-img" />
+          <span className="logo-text">
+            THE WEDDING TREE
+            <small>EVENTS / EXPERIENCES / PRODUCTIONS</small>
+          </span>
         </Link>
         <div className={`top-nav${open ? ' open' : ''}`}>
           {links.map(([to, label]) => (

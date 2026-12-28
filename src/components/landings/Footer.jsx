@@ -4,7 +4,10 @@ export default function Footer() {
       <div className="container">
         <div className="footer-grid">
           <div className="footer-brand">
-            <h3>THE WEDDING TREE</h3>
+            <div className="brand-row">
+              <img src="/logo.png" alt="The Wedding Tree" className="footer-logo" />
+              <h3>THE WEDDING TREE</h3>
+            </div>
             <span className="mono">EVENTS / EXPERIENCES / PRODUCTIONS</span>
             <p>An independent experiential production company based in Pune, working across four creative worlds.</p>
           </div>
