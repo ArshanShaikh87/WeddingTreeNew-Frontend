@@ -3,9 +3,18 @@ import useReveal from '../hooks/useReveal';
 import Topbar from '../components/landings/Topbar';
 import Footer from '../components/landings/Footer';
 import InquiryModal from '../components/landings/InquiryModal';
+import ChapterNav from '../components/landings/ChapterNav';
 import Archive from '../components/portfolio/Archive';
+import SectionIntro from '../components/shared/SectionIntro';
+import Statement from '../components/shared/Statement';
+import CtaSection from '../components/shared/CtaSection';
 import { img } from '../data/projects';
 import './portfolio.css';
+
+const chapters = [
+  ['home', '01 / INTRO'], ['about', '02 / APPROACH'], ['archive', '03 / WORK'],
+  ['statement', '04 / ETHOS'], ['contact', '05 / CONTACT'],
+];
 
 export default function Portfolio() {
   const [open, setOpen] = useState(false);
@@ -15,7 +24,8 @@ export default function Portfolio() {
     <>
       <Topbar />
       <div className="pf">
-        <header className="hero">
+        <ChapterNav items={chapters} />
+        <header className="hero" id="home">
           <div className="container hero-grid">
             <div className="hero-copy reveal">
               <div className="eyebrow mono">THE EXPERIENCE ARCHIVE / 2026</div>
@@ -40,41 +50,26 @@ export default function Portfolio() {
           </div>
         </header>
 
-        <section className="intro" id="about">
-          <div className="container intro-grid reveal">
-            <div className="intro-index">01 / OUR APPROACH</div>
-            <div>
-              <h2>Different worlds.<br />One <span>creative vision.</span></h2>
-              <p>Every event has its own energy, audience and purpose. We bring creative direction, production and on-ground execution together to shape experiences that stay with people long after the moment has passed.</p>
-              <div className="intro-stats">
-                <div><strong>04</strong><small>Creative verticals</small></div>
-                <div><strong>360°</strong><small>Production approach</small></div>
-                <div><strong>PUNE</strong><small>Our home base</small></div>
-              </div>
-            </div>
+        <SectionIntro id="about" className="intro" index="01 / OUR APPROACH"
+          title={<>Different worlds.<br />One <span>creative vision.</span></>}>
+          <p>Every event has its own energy, audience and purpose. We bring creative direction, production and on-ground execution together to shape experiences that stay with people long after the moment has passed.</p>
+          <div className="intro-stats">
+            <div><strong>04</strong><small>Creative verticals</small></div>
+            <div><strong>360°</strong><small>Production approach</small></div>
+            <div><strong>PUNE</strong><small>Our home base</small></div>
           </div>
-        </section>
+        </SectionIntro>
 
         <Archive />
 
-        <section className="statement">
-          <div className="container reveal">
-            <div className="eyebrow mono">THE THINKING BEHIND THE WORK</div>
-            <h2>We don't just produce events.<br />We create <span>how they feel.</span></h2>
-            <p>From the first idea to the final detail, every decision is made to bring people, place and purpose together.</p>
-          </div>
-        </section>
+        <Statement id="statement" eyebrow="THE THINKING BEHIND THE WORK"
+          title={<>We don't just produce events.<br />We create <span>how they feel.</span></>}
+          text="From the first idea to the final detail, every decision is made to bring people, place and purpose together." />
 
-        <section className="cta" id="contact">
-          <div className="container reveal">
-            <div className="cta-top mono"><span>03 / YOUR NEXT CHAPTER</span><span>PUNE — INDIA</span></div>
-            <h2>LET'S MAKE<br />SOMETHING <span>MATTER.</span></h2>
-            <div className="cta-bottom">
-              <p>Have a campaign, celebration or ambitious idea in mind? Tell us what you're imagining. We'll help bring it to life.</p>
-              <button className="cta-button" onClick={() => setOpen(true)}>START A PROJECT ↗</button>
-            </div>
-          </div>
-        </section>
+        <CtaSection className="cta" topLeft="03 / YOUR NEXT CHAPTER" topRight="PUNE — INDIA"
+          title={<>LET'S MAKE<br />SOMETHING <span>MATTER.</span></>}
+          text="Have a campaign, celebration or ambitious idea in mind? Tell us what you're imagining. We'll help bring it to life."
+          action={<button className="cta-button" onClick={() => setOpen(true)}>START A PROJECT ↗</button>} />
       </div>
       <Footer />
       <InquiryModal open={open} onClose={() => setOpen(false)} />

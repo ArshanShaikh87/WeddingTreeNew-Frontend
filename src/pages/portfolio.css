@@ -4,6 +4,11 @@
   .eyebrow { display: flex; align-items: center; gap: 12px; color: var(--gold); }
   .eyebrow::before { content: ""; width: 25px; height: 1px; background: var(--gold); }
 
+  /* CHAPTER NAV (right-side dot rail) */
+  .chapter-nav { left: auto; right: 3%; gap: 18px; }
+  .chapter-nav a { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,.25); }
+  .chapter-nav a.active { background: var(--gold); box-shadow: 0 0 12px var(--gold); transform: scale(1.4); }
+
   /* HERO */
   .hero { min-height: 690px; height: auto; max-height: none; display: flex; align-items: center; position: relative; overflow: hidden; background: radial-gradient(ellipse at 75% 48%, rgba(140,123,107,.17), transparent 42%), var(--bg); }
   .hero::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(212,175,55,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(212,175,55,.04) 1px, transparent 1px); background-size: 65px 65px; mask-image: linear-gradient(to right, transparent, black); }

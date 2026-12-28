@@ -1,12 +1,17 @@
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import useReveal from '../hooks/useReveal';
 import Topbar from '../components/landings/Topbar';
 import Footer from '../components/landings/Footer';
 import InquiryModal from '../components/landings/InquiryModal';
+import ChapterNav from '../components/landings/ChapterNav';
+import SectionHead from '../components/shared/SectionHead';
+import WorldList from '../components/shared/WorldList';
+import CtaSection from '../components/shared/CtaSection';
 import './services.css';
 
 const pic = (id, w = 1200) => `https://images.unsplash.com/photo-${id}?w=${w}&q=85`;
-const ids = ['home', 'intro', 'services', 'nightlife', 'healthcare', 'corporate', 'weddings', 'capabilities', 'process', 'archive', 'contact'];
+const chapters = ['home', 'services', 'nightlife', 'healthcare', 'corporate', 'weddings', 'capabilities', 'process', 'contact'].map(id => [id, id]);
 
 // id, name, summary, photo, caption, world, heading, gold heading, text, tags, button
 const worlds = [
@@ -29,37 +34,16 @@ const steps = [
   ['CREATE', 'Produce', 'The concept moves into planning, coordination and production.'],
   ['EXPERIENCE', 'Execute', 'The vision comes to life through the final on-ground experience.'],
 ];
-const titles = ['01 / NIGHTLIFE|Beyond the Ordinary', '02 / COMMUNITY|Gather for Good', '03 / CORPORATE|Ideas in Motion', '04 / WEDDINGS|Made of Moments'];
-
-const Head = ({ cls, label, title, children }) => (
-  <div className={`${cls} head reveal`}>
-    <div><div className="eyebrow">{label}</div><h2>{title}</h2></div>
-    {children}
-  </div>
-);
 
 export default function Services() {
   const [open, setOpen] = useState(false);
-  const [active, setActive] = useState('home');
-  const track = useRef(null);
-  const drag = useRef(null);
   useReveal();
-
-  useEffect(() => {
-    const ob = new IntersectionObserver(list => list.forEach(e => e.isIntersecting && setActive(e.target.id)), { rootMargin: '-45% 0px -45% 0px' });
-    ids.forEach(id => ob.observe(document.getElementById(id)));
-    return () => ob.disconnect();
-  }, []);
-
-  const move = x => track.current.scrollBy({ left: x, behavior: 'smooth' });
 
   return (
     <>
       <Topbar />
       <div className="ps">
-        <nav className="chapter-nav">
-          {ids.map(id => <a key={id} href={`#${id}`} aria-label={id} className={active === id ? 'active' : ''} />)}
-        </nav>
+        <ChapterNav items={chapters} />
 
         <section className="services-hero" id="home">
           <div className="hero-inner">
@@ -69,7 +53,7 @@ export default function Services() {
               <p>From immersive celebrations to large-scale brand experiences, we bring ideas to life through thoughtful creative direction, distinctive spaces and meaningful execution.</p>
               <div className="hero-actions">
                 <a href="#services" className="primary-link">Explore our services <span>↘</span></a>
-                <a href="#archive" className="text-link">Discover our world ↗</a>
+                <Link to="/portfolio" className="text-link">Discover our world ↗</Link>
               </div>
             </div>
             <div className="hero-visual reveal">
@@ -80,27 +64,10 @@ export default function Services() {
           <div className="hero-footer"><span>PUNE, INDIA</span><span>CREATIVE DIRECTION TO EXECUTION</span><span>SCROLL TO EXPLORE ↓</span></div>
         </section>
 
-        <section className="atlas-intro" id="intro">
-          <div className="container intro-grid reveal">
-            <div className="intro-index">01 / OUR APPROACH</div>
-            <div className="intro-content">
-              <h2>Different worlds. <span>One vision.</span> Experiences that stay with you.</h2>
-              <div className="intro-foot">
-                <p>Every event begins with an idea. We shape that idea into an experience — bringing together creative thinking, spatial design and on-ground execution to make every occasion feel distinctive.</p>
-                <span className="mono">THOUGHTFULLY IMAGINED. BEAUTIFULLY REALISED.</span>
-              </div>
-            </div>
-          </div>
-        </section>
-
         <section className="worlds" id="services">
           <div className="container">
-            <Head cls="worlds-header" label="02 / OUR EXPERTISE" title="Four creative worlds."><p>Each category has its own energy, audience and story. Our approach adapts to every experience.</p></Head>
-            {worlds.map(([id, name, summary], i) => (
-              <a key={id} href={`#${id}`} className="world-row reveal">
-                <span className="world-number">0{i + 1}</span><h3>{name}</h3><p>{summary}</p><span className="world-arrow">↗</span>
-              </a>
-            ))}
+            <SectionHead className="worlds-header" label="02 / OUR EXPERTISE" title="Four creative worlds."><p>Each category has its own energy, audience and story. Our approach adapts to every experience.</p></SectionHead>
+            <WorldList items={worlds.map(([id, name, summary], i) => ({ num: `0${i + 1}`, title: name, text: summary, href: `#${id}` }))} />
           </div>
         </section>
 
@@ -124,7 +91,7 @@ export default function Services() {
 
         <section className="capabilities" id="capabilities">
           <div className="container">
-            <Head cls="capabilities-heading" label="03 / HOW WE BRING IT TO LIFE" title={<>One vision.<br />Many moving parts.</>}><p>A connected approach from the first creative thought to the final on-ground detail.</p></Head>
+            <SectionHead className="capabilities-heading" label="03 / HOW WE BRING IT TO LIFE" title={<>One vision.<br />Many moving parts.</>}><p>A connected approach from the first creative thought to the final on-ground detail.</p></SectionHead>
             <div className="capability-grid">
               {capabilities.map(([t, d], i) => <div key={t} className="capability-item reveal"><span className="mono">CAPABILITY / 0{i + 1}</span><h3>{t}</h3><p>{d}</p></div>)}
             </div>
@@ -133,56 +100,17 @@ export default function Services() {
 
         <section className="process" id="process">
           <div className="container">
-            <Head cls="process-top" label="04 / THE JOURNEY" title={<>From thought<br />to experience.</>}><p>Every project has its own journey. Our process gives every idea a clear direction and a considered path forward.</p></Head>
+            <SectionHead className="process-top" label="04 / THE JOURNEY" title={<>From thought<br />to experience.</>}><p>Every project has its own journey. Our process gives every idea a clear direction and a considered path forward.</p></SectionHead>
             <div className="process-grid">
               {steps.map(([tag, t, d], i) => <div key={t} className="process-item reveal"><span className="number">0{i + 1} / {tag}</span><h3>{t}</h3><p>{d}</p></div>)}
             </div>
           </div>
         </section>
 
-        <section className="featured" id="archive">
-          <div className="container">
-            <Head cls="featured-top" label="05 / A GLIMPSE INTO OUR WORLDS" title="Experiences in focus.">
-              <div className="gallery-controls">
-                <button onClick={() => move(-390)} aria-label="Previous">←</button>
-                <button onClick={() => move(390)} aria-label="Next">→</button>
-              </div>
-            </Head>
-            <div className="gallery-track" ref={track}
-              onMouseDown={e => { e.preventDefault(); drag.current = { x: e.pageX, left: track.current.scrollLeft }; }}
-              onMouseMove={e => { if (drag.current) track.current.scrollLeft = drag.current.left - (e.pageX - drag.current.x); }}
-              onMouseUp={() => { drag.current = null; }} onMouseLeave={() => { drag.current = null; }}>
-              {titles.map((item, i) => {
-                const [tag, title] = item.split('|');
-                return (
-                  <article key={tag} className="gallery-card">
-                    <img src={pic(worlds[i][3], 900)} alt={title} />
-                    <div className="gallery-overlay" />
-                    <div className="gallery-caption"><span className="mono">{tag}</span><h3>{title}</h3></div>
-                  </article>
-                );
-              })}
-            </div>
-          </div>
-        </section>
-
-        <section className="statement">
-          <div className="container reveal">
-            <div className="eyebrow" style={{ justifyContent: 'center' }}>THE WEDDING TREE / THE EVENT ATLAS</div>
-            <h2>Every space has a story. <span>Every moment has a purpose.</span></h2>
-            <p>WE DON'T JUST PLAN EVENTS. WE SHAPE EXPERIENCES.</p>
-          </div>
-        </section>
-
-        <section className="contact" id="contact">
-          <div className="container">
-            <Head cls="contact-top" label="06 / LET'S BEGIN" title={<>Have an idea?<br /><span>Let's create it.</span></>}><p>Tell us what you're imagining. Let's explore how we can turn your next event into an experience worth remembering.</p></Head>
-            <div className="contact-bottom reveal">
-              <span className="mono muted">PUNE, INDIA / WORKING ACROSS EXPERIENCES</span>
-              <button className="contact-button" onClick={() => setOpen(true)}>Start a conversation <span>↗</span></button>
-            </div>
-          </div>
-        </section>
+        <CtaSection className="contact" topLeft="06 / LET'S BEGIN" topRight="PUNE — INDIA"
+          title={<>Have an idea?<br /><span>Let's create it.</span></>}
+          text="Tell us what you're imagining. Let's explore how we can turn your next event into an experience worth remembering."
+          action={<button className="contact-button" onClick={() => setOpen(true)}>Start a conversation <span>↗</span></button>} />
       </div>
       <Footer />
       <InquiryModal open={open} onClose={() => setOpen(false)} />

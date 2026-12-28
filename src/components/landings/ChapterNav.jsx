@@ -1,27 +1,27 @@
 import { useEffect, useState } from 'react';
 
-const chapters = [
-  ['home', '01 / INTRO'], ['about', '02 / ABOUT'], ['worlds', '03 / WORLDS'],
-  ['featured', '04 / WORK'], ['contact', '05 / CONTACT'],
-];
-
-export default function ChapterNav() {
-  const [active, setActive] = useState('home');
+// Fixed side rail that highlights the section currently in view.
+// `labels` = true renders dot + label (Home). Default renders dots only (About / Services / Portfolio).
+export default function ChapterNav({ items, labels = false }) {
+  const [active, setActive] = useState(items[0]?.[0]);
 
   useEffect(() => {
     const observer = new IntersectionObserver(entries => {
       entries.forEach(e => e.isIntersecting && setActive(e.target.id));
-    }, { rootMargin: '-30% 0px -50% 0px' });
+    }, { rootMargin: labels ? '-30% 0px -50% 0px' : '-45% 0px -45% 0px' });
 
-    chapters.forEach(([id]) => observer.observe(document.getElementById(id)));
+    items.forEach(([id]) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
     return () => observer.disconnect();
-  }, []);
+  }, [items, labels]);
 
   return (
     <aside className="chapter-nav" aria-label="Page sections">
-      {chapters.map(([id, label]) => (
-        <a key={id} href={`#${id}`} className={active === id ? 'active' : ''}>
-          <span></span><span>{label}</span>
+      {items.map(([id, label]) => (
+        <a key={id} href={`#${id}`} aria-label={label || id} className={active === id ? 'active' : ''}>
+          {labels && <><span></span><span>{label}</span></>}
         </a>
       ))}
     </aside>

@@ -2,7 +2,15 @@ import { Link } from 'react-router-dom';
 import useReveal from '../hooks/useReveal';
 import Topbar from '../components/landings/Topbar';
 import Footer from '../components/landings/Footer';
+import ChapterNav from '../components/landings/ChapterNav';
+import SectionHead from '../components/shared/SectionHead';
+import CtaSection from '../components/shared/CtaSection';
 import './about.css';
+
+const chapters = [
+  ['home', '01 / INTRO'], ['story', '02 / STORY'], ['approach', '03 / APPROACH'],
+  ['philosophy', '04 / DNA'], ['founder', '05 / FOUNDER'], ['contact', '06 / CONTACT'],
+];
 
 const pic = (id, w = 1000) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=85`;
 
@@ -17,21 +25,6 @@ const dna = [
   ['⌘', 'Precision', 'Strong execution comes from planning, coordination and attention to detail.'],
   ['∞', 'Connection', 'We design moments that bring people together and create lasting memories.'],
 ];
-const worlds = [
-  ['1470229722913-7c0e2dbbafd3', 'Nightlife', '01 / NIGHTLIFE', 'Own the night.', 'Entertainment / Seasonal Takeovers / Club Productions'],
-  ['1511632765486-a01980e01a18', 'Community', '02 / HEALTHCARE', 'Move with purpose.', 'Awareness / Community Campaigns / Wellness'],
-  ['1511578314322-379afb476865', 'Corporate', '03 / CORPORATE', 'Make an impression.', 'Conferences / Brand Activations / Launches'],
-  ['1519741497674-611481863552', 'Wedding', '04 / CELEBRATIONS', 'Celebrate your story.', 'Weddings / Bespoke Design / Celebrations'],
-];
-
-function Head({ cls, label, title, text }) {
-  return (
-    <div className={`${cls} head reveal`}>
-      <div><div className="eyebrow mono">{label}</div><h2>{title}</h2></div>
-      <p>{text}</p>
-    </div>
-  );
-}
 
 export default function About() {
   useReveal();
@@ -40,7 +33,8 @@ export default function About() {
     <>
       <Topbar />
       <div className="pa">
-        <header className="hero">
+        <ChapterNav items={chapters} />
+        <header className="hero" id="home">
           <div className="hero-inner">
             <div className="hero-copy reveal">
               <div className="eyebrow mono">THE PEOPLE BEHIND THE EXPERIENCE</div>
@@ -77,9 +71,9 @@ export default function About() {
           </div>
         </section>
 
-        <section className="story">
+        <section className="story" id="approach">
           <div className="container">
-            <Head cls="story-header" label="01 / THE WAY WE SEE THINGS" title={<>A different<br />way to create.</>} text="One idea can become a celebration, a movement, a campaign or an entirely new experience." />
+            <SectionHead className="story-header" label="01 / THE WAY WE SEE THINGS" title={<>A different<br />way to create.</>} text="One idea can become a celebration, a movement, a campaign or an entirely new experience." />
             <div className="story-grid reveal">
               <div className="story-photo">
                 <img src={pic('1505236858219-8359eb29e329', 1200)} alt="Event production environment" />
@@ -97,18 +91,18 @@ export default function About() {
           </div>
         </section>
 
-        <section className="philosophy">
+        <section className="philosophy" id="philosophy">
           <div className="container">
-            <Head cls="philosophy-header" label="02 / WHAT DRIVES US" title={<>Our creative<br />DNA.</>} text="Four principles shape the way we approach every assignment." />
+            <SectionHead className="philosophy-header" label="02 / WHAT DRIVES US" title={<>Our creative<br />DNA.</>} text="Four principles shape the way we approach every assignment." />
             <div className="philosophy-grid reveal">
               {dna.map(([s, t, d]) => <div key={t} className="philosophy-card"><div className="symbol">{s}</div><h3>{t}</h3><p>{d}</p></div>)}
             </div>
           </div>
         </section>
 
-        <section className="founder">
+        <section className="founder" id="founder">
           <div className="container">
-            <Head cls="founder-header" label="03 / THE PERSON BEHIND THE VISION" title={<>The mind<br />behind the <span className="gold">moments.</span></>} text="Every creative journey has a person who believes in the idea before the world gets to experience it." />
+            <SectionHead className="founder-header" label="03 / THE PERSON BEHIND THE VISION" title={<>The mind<br />behind the <span className="gold">moments.</span></>} text="Every creative journey has a person who believes in the idea before the world gets to experience it." />
             <div className="founder-grid reveal">
               <div className="founder-portrait">
                 <img src="/images/founder.jpg" alt="Tosif Shaikh — Founder of The Wedding Tree" />
@@ -128,38 +122,10 @@ export default function About() {
           </div>
         </section>
 
-        <section className="worlds" id="worlds">
-          <div className="container">
-            <Head cls="worlds-title" label="03 / OUR CREATIVE UNIVERSE" title={<>Different worlds.<br />One mindset.</>} text="Our work moves across industries, audiences and experiences. Explore our four creative worlds." />
-            <div className="world-grid">
-              {worlds.map(([id, alt, n, t, d]) => (
-                <article key={id} className="world-card reveal">
-                  <img src={pic(id)} alt={alt} />
-                  <div className="world-info"><span>{n}</span><h3>{t}</h3><p>{d}</p></div>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="final">
-          <div className="container final-inner reveal">
-            <div className="eyebrow mono" style={{ justifyContent: 'center' }}>THE THING WE BELIEVE IN</div>
-            <h2>People may forget<br />what they saw.<br />But they remember<br /><span>how they felt.</span></h2>
-            <p>That is the difference we want to make. Not just creating events, but creating moments worth remembering.</p>
-          </div>
-        </section>
-
-        <section className="cta" id="contact">
-          <div className="container">
-            <div className="cta-top mono"><span>04 / THE NEXT EXPERIENCE</span><span>PUNE — INDIA</span></div>
-            <h2>LET'S MAKE<br />SOMETHING<br /><span>MATTER.</span></h2>
-            <div className="cta-bottom">
-              <p>Have an idea, an ambitious brief or something completely different in mind? We'd love to hear about it.</p>
-              <Link to="/contact">START A CONVERSATION ↗</Link>
-            </div>
-          </div>
-        </section>
+        <CtaSection className="cta" topLeft="04 / THE NEXT EXPERIENCE" topRight="PUNE — INDIA"
+          title={<>LET'S MAKE<br />SOMETHING<br /><span>MATTER.</span></>}
+          text="Have an idea, an ambitious brief or something completely different in mind? We'd love to hear about it."
+          action={<Link to="/contact">START A CONVERSATION ↗</Link>} />
       </div>
       <Footer />
     </>
