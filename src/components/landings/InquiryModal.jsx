@@ -24,7 +24,7 @@ export default function InquiryModal({ open, onClose }) {
     const body = encodeURIComponent(
       `Name: ${data.get('name')}\nEmail: ${data.get('email')}\nExperience: ${data.get('event')}\nMessage: ${data.get('message')}`
     );
-    window.location.href = `mailto:hello@theweddingtree.in?subject=${subject}&body=${body}`;
+    window.location.href = `mailto:Weddingtree09@gmail.com?subject=${subject}&body=${body}`;
   };
 
   return (

@@ -21,7 +21,7 @@ const [f, setF] = useState({ name: '', mood: 'Wedding', date: '', guests: '', pl
   const send = e => {
     e.preventDefault();
     const body = `Name: ${f.name}\nPhone: ${f.phone}\nEmail: ${f.email}\nEvent: ${f.mood}\nDate: ${f.date}\nGuests: ${f.guests}\nVenue/City: ${f.place}\n\n${f.idea}`;
-    window.location.href = `mailto:hello@theweddingtree.in?subject=${encodeURIComponent('New Event Inquiry - ' + f.mood)}&body=${encodeURIComponent(body)}`;
+    window.location.href = `mailto:Weddingtree09@gmail.com?subject=${encodeURIComponent('New Event Inquiry - ' + f.mood)}&body=${encodeURIComponent(body)}`;
   };
 
   return (
@@ -68,7 +68,7 @@ const [f, setF] = useState({ name: '', mood: 'Wedding', date: '', guests: '', pl
               <span className="mono">ADMIT ONE IDEA</span>
             </div>
           </div>
-          <a href="mailto:hello@theweddingtree.in" className="mono">OR JUST EMAIL US ↗</a>
+          <a href="mailto:Weddingtree09@gmail.com" className="mono">OR JUST EMAIL US ↗</a>
         </aside>
       </main>
       <Footer />

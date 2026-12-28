@@ -28,7 +28,7 @@ export default function Footer() {
           <div className="footer-col">
             <h4>Connect</h4>
             <p>Pune, Maharashtra, India</p>
-            <a href="mailto:hello@theweddingtree.in">Email us ↗</a>
+            <a href="mailto:Weddingtree09@gmail.com">Email us ↗</a>
           </div>
         </div>
         <div className="footer-bottom mono">
