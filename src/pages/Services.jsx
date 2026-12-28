@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import useReveal from '../hooks/useReveal';
+import useSite from '../hooks/useSite';
 import Topbar from '../components/landings/Topbar';
 import Footer from '../components/landings/Footer';
 import InquiryModal from '../components/landings/InquiryModal';
@@ -37,6 +38,7 @@ const steps = [
 
 export default function Services() {
   const [open, setOpen] = useState(false);
+  const site = useSite();
   useReveal();
 
   return (
@@ -57,7 +59,7 @@ export default function Services() {
               </div>
             </div>
             <div className="hero-visual reveal">
-              <img src={pic('1507504031003-b417219a0fde', 1000)} alt="Elegant event setup" />
+              <img src={site.image('servicesHero', pic('1507504031003-b417219a0fde', 1000), 1000)} alt="Elegant event setup" />
               <span className="visual-index">01 — 04 / THE EXPERIENCE</span>
             </div>
           </div>
@@ -75,7 +77,7 @@ export default function Services() {
           <section key={id} id={id} className={`service-detail${i % 2 ? ' alt' : ''}`}>
             <div className={`container detail-grid${i % 2 ? ' reverse' : ''}`}>
               <div className="detail-image reveal">
-                <img src={pic(photo)} alt={caption} />
+                <img src={site.image(id, pic(photo))} alt={caption} />
                 <span className="image-caption">0{i + 1} / {caption}</span>
               </div>
               <div className="detail-content reveal">

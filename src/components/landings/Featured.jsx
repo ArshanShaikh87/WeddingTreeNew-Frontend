@@ -1,4 +1,5 @@
 import { useRef } from 'react';
+import useSite from '../../hooks/useSite';
 
 const projects = [
   ['01', '1470229722913-7c0e2dbbafd3', 'Nightlife event production', 'NIGHTLIFE & ENTERTAINMENT', 'Own the night.', 'SEASONAL TAKEOVERS / CLUB PRODUCTION'],
@@ -8,6 +9,7 @@ const projects = [
 ];
 
 export default function Featured() {
+  const site = useSite();
   const gallery = useRef(null);
   const drag = useRef({ active: false, x: 0, left: 0 });
 
@@ -46,7 +48,7 @@ export default function Featured() {
           {projects.map(([num, photo, alt, category, title, caption]) => (
             <article key={num} className="gallery-card">
               <div className="gallery-image">
-                <img src={`https://images.unsplash.com/photo-${photo}?auto=format&fit=crop&w=1400&q=85`} alt={alt} loading="lazy" />
+                <img src={site.image(['nightlife', 'healthcare', 'corporate', 'weddings'][Number(num) - 1], `https://images.unsplash.com/photo-${photo}?auto=format&fit=crop&w=1400&q=85`, 1400)} alt={alt} loading="lazy" />
                 <div className="gallery-overlay">
                   <div>
                     <span>{num} / {category}</span>

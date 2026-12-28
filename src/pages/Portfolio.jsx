@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import useReveal from '../hooks/useReveal';
+import useSite from '../hooks/useSite';
 import Topbar from '../components/landings/Topbar';
 import Footer from '../components/landings/Footer';
 import InquiryModal from '../components/landings/InquiryModal';
@@ -18,6 +19,7 @@ const chapters = [
 
 export default function Portfolio() {
   const [open, setOpen] = useState(false);
+  const site = useSite();
   useReveal();
 
   return (
@@ -37,7 +39,7 @@ export default function Portfolio() {
               </div>
             </div>
             <div className="hero-visual reveal">
-              <img src={img('1514525253161-7a46d19cd819', 1500)} alt="Immersive live event" />
+              <img src={site.image('portfolioHero', img('1514525253161-7a46d19cd819', 1500), 1500)} alt="Immersive live event" />
               <div className="visual-caption">
                 <span>THE ART OF EXPERIENCE</span>
                 <h3>Beyond the expected.</h3>

@@ -1,6 +1,10 @@
 import { Link } from 'react-router-dom';
+import useSite from '../../hooks/useSite';
 
 export default function Footer() {
+  const site = useSite();
+  const email = site.text('email', 'Weddingtree09@gmail.com');
+
   return (
     <footer>
       <div className="container">
@@ -30,7 +34,7 @@ export default function Footer() {
           <div className="footer-col">
             <h4>Connect</h4>
             <p>Pune, Maharashtra, India</p>
-            <a href="mailto:Weddingtree09@gmail.com">Email us ↗</a>
+            <a href={`mailto:${email}`}>Email us ↗</a>
           </div>
         </div>
         <div className="footer-bottom mono">

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import useSite from '../hooks/useSite';
 import Topbar from '../components/landings/Topbar';
 import Footer from '../components/landings/Footer';
 import DatePicker from '../components/contact/DatePicker';
@@ -8,6 +9,8 @@ const moods = ['Wedding', 'Club Night', 'Walkathon', 'Hospital Event', 'Corporat
 
 export default function ContactPage() {
 const [f, setF] = useState({ name: '', mood: 'Wedding', date: '', guests: '', place: '', phone: '', email: '', idea: '' });
+  const site = useSite();
+  const email = site.text('email', 'Weddingtree09@gmail.com');
   const set = e => {
   let { name, value } = e.target;
   if (name === 'guests') value = value.replace(/\D/g, '').replace(/^0+/, '').slice(0, 5);
@@ -21,7 +24,7 @@ const [f, setF] = useState({ name: '', mood: 'Wedding', date: '', guests: '', pl
   const send = e => {
     e.preventDefault();
     const body = `Name: ${f.name}\nPhone: ${f.phone}\nEmail: ${f.email}\nEvent: ${f.mood}\nDate: ${f.date}\nGuests: ${f.guests}\nVenue/City: ${f.place}\n\n${f.idea}`;
-    window.location.href = `mailto:Weddingtree09@gmail.com?subject=${encodeURIComponent('New Event Inquiry - ' + f.mood)}&body=${encodeURIComponent(body)}`;
+    window.location.href = `mailto:${email}?subject=${encodeURIComponent('New Event Inquiry - ' + f.mood)}&body=${encodeURIComponent(body)}`;
   };
 
   return (
@@ -68,7 +71,7 @@ const [f, setF] = useState({ name: '', mood: 'Wedding', date: '', guests: '', pl
               <span className="mono">ADMIT ONE IDEA</span>
             </div>
           </div>
-          <a href="mailto:Weddingtree09@gmail.com" className="mono">OR JUST EMAIL US ↗</a>
+          <a href={`mailto:${email}`} className="mono">OR JUST EMAIL US ↗</a>
         </aside>
       </main>
       <Footer />

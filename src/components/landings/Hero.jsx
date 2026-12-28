@@ -1,4 +1,8 @@
+import useSite from '../../hooks/useSite';
+
 export default function Hero() {
+  const site = useSite();
+
   return (
     <header className="hero" id="home">
       <div className="hero-inner">
@@ -16,7 +20,7 @@ export default function Hero() {
           <div className="portal-cross one">✳</div>
           <div className="portal">
             <div className="portal-image">
-              <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=1200&q=85" alt="Immersive event experience" />
+              <img src={site.image('homeHero', 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=1200&q=85')} alt="Immersive event experience" />
             </div>
             <div className="portal-label">
               <span>THE ART OF EXPERIENCE</span>

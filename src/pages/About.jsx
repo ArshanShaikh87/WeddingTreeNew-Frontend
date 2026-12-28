@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import useReveal from '../hooks/useReveal';
+import useSite from '../hooks/useSite';
 import Topbar from '../components/landings/Topbar';
 import Footer from '../components/landings/Footer';
 import ChapterNav from '../components/landings/ChapterNav';
@@ -27,7 +28,16 @@ const dna = [
 ];
 
 export default function About() {
+  const site = useSite();
   useReveal();
+
+  const name = site.text('founderName', 'Tosif Shaikh');
+  const [first, ...last] = name.split(' ');
+  const bio = site.text('founderBio', `Behind The Wedding Tree is Tosif Shaikh, whose vision brings together creativity, people and experiences.
+
+With a belief in the power of meaningful experiences, he leads the vision of creating events that go beyond conventional formats.
+
+From understanding an idea to bringing it to life, his approach is centred around creative thinking, thoughtful planning and execution.`);
 
   return (
     <>
@@ -47,7 +57,7 @@ export default function About() {
             </div>
             <div className="hero-visual reveal">
               <div className="hero-image">
-                <img src={pic('1511795409834-ef04bbd61622', 1200)} alt="An immersive celebration" />
+                <img src={site.image('aboutHero', pic('1511795409834-ef04bbd61622', 1200))} alt="An immersive celebration" />
                 <div className="image-index">
                   <span className="mono gold">THE WEDDING TREE / 001</span>
                   <strong>Designed to be felt.</strong>
@@ -76,7 +86,7 @@ export default function About() {
             <SectionHead className="story-header" label="01 / THE WAY WE SEE THINGS" title={<>A different<br />way to create.</>} text="One idea can become a celebration, a movement, a campaign or an entirely new experience." />
             <div className="story-grid reveal">
               <div className="story-photo">
-                <img src={pic('1505236858219-8359eb29e329', 1200)} alt="Event production environment" />
+                <img src={site.image('aboutStory', pic('1505236858219-8359eb29e329', 1200))} alt="Event production environment" />
                 <div className="story-caption"><span>BEHIND EVERY GREAT MOMENT</span><h3>There is a bigger picture.</h3></div>
               </div>
               <div className="story-text">
@@ -105,17 +115,15 @@ export default function About() {
             <SectionHead className="founder-header" label="03 / THE PERSON BEHIND THE VISION" title={<>The mind<br />behind the <span className="gold">moments.</span></>} text="Every creative journey has a person who believes in the idea before the world gets to experience it." />
             <div className="founder-grid reveal">
               <div className="founder-portrait">
-                <img src="/images/founder.jpg" alt="Tosif Shaikh — Founder of The Wedding Tree" />
+                <img src={site.image('founder', '/images/founder.jpg', 900)} alt={`${name} — Founder of The Wedding Tree`} />
                 <div className="founder-photo-label">THE WEDDING TREE / FOUNDER</div>
               </div>
               <div className="founder-content">
                 <span className="role">FOUNDER & CREATIVE LEAD</span>
-                <h3>Tosif <span>Shaikh.</span></h3>
-                <p>Behind The Wedding Tree is Tosif Shaikh, whose vision brings together creativity, people and experiences.</p>
-                <p>With a belief in the power of meaningful experiences, he leads the vision of creating events that go beyond conventional formats.</p>
-                <p>From understanding an idea to bringing it to life, his approach is centred around creative thinking, thoughtful planning and execution.</p>
-                <div className="founder-quote"><p>"Every experience begins with an idea worth bringing to life."</p></div>
-                <div className="founder-signature"><strong>Tosif Shaikh</strong><span>FOUNDER — THE WEDDING TREE</span></div>
+                <h3>{first} <span>{last.join(' ')}.</span></h3>
+                {bio.split(/\n\s*\n/).map(text => <p key={text}>{text}</p>)}
+                <div className="founder-quote"><p>"{site.text('founderQuote', 'Every experience begins with an idea worth bringing to life.')}"</p></div>
+                <div className="founder-signature"><strong>{name}</strong><span>FOUNDER — THE WEDDING TREE</span></div>
               </div>
             </div>
             <div className="founder-bottom mono"><span>ONE VISION / MANY EXPERIENCES</span><span>THE WEDDING TREE — PUNE, INDIA</span></div>
