@@ -1,10 +1,11 @@
 import { useState } from 'react';
-import { projects, img } from '../../data/projects';
+import useProjects from '../../hooks/useProjects';
 
 const filters = [['all', 'All projects'], ['nightlife', 'Nightlife'], ['healthcare', 'Healthcare'], ['corporate', 'Corporate'], ['weddings', 'Weddings']];
 
 export default function Archive() {
   const [active, setActive] = useState('all');
+  const { featured, items } = useProjects();
 
   return (
     <section className="archive" id="archive">
@@ -25,32 +26,32 @@ export default function Archive() {
 
         <article className="featured-project reveal">
           <div className="featured-image">
-            <img src={img('1470229722913-7c0e2dbbafd3', 1600)} alt="Nightlife event production" />
-            <span className="featured-tag">FEATURED PROJECT / 001</span>
+<img src={featured.src} alt={featured.alt} style={{ objectPosition: featured.position }} />
+<span className="featured-tag">FEATURED PROJECT / 001</span>
           </div>
           <div className="featured-info">
-            <div>
-              <span className="mono">01 / NIGHTLIFE & ENTERTAINMENT</span>
-              <h3>Own the<br />night.</h3>
-              <p>A high-energy seasonal takeover built around music, atmosphere and a completely transformed venue.</p>
-            </div>
+<div>
+  <span className="mono">01 / {featured.tag}</span>
+  <h3>{featured.title}</h3>
+  <p>{featured.description}</p>
+</div>
             <a href="#contact" className="project-link">DISCUSS A SIMILAR PROJECT ↗</a>
           </div>
         </article>
 
         <div className="project-grid">
-          {projects.map(([cat, photo, alt, title, tag], i) => (
-            <article key={photo} className="project-card reveal" hidden={active !== 'all' && active !== cat}>
-              <div className="project-image">
-                <img src={img(photo, 1200)} alt={alt} />
-                <span className="image-number">PROJECT / 00{i + 2}</span>
-              </div>
-              <div className="project-info">
-                <div><h3>{title}</h3><p>{tag}</p></div>
-                <span className="arrow">↗</span>
-              </div>
-            </article>
-          ))}
+{items.map((p, i) => (
+  <article key={p.id} className="project-card" hidden={active !== 'all' && active !== p.category}>
+    <div className="project-image">
+      <img src={p.src} alt={p.alt} style={{ objectPosition: p.position }} />
+      <span className="image-number">PROJECT / {String(i + 2).padStart(3, '0')}</span>
+    </div>
+    <div className="project-info">
+      <div><h3>{p.title}</h3><p>{p.tag}</p></div>
+      <span className="arrow">↗</span>
+    </div>
+  </article>
+))}
         </div>
 
         <div className="load-row">
